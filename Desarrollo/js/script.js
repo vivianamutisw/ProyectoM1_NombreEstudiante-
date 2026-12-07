@@ -22,7 +22,17 @@ function alHacerClick() {
     const cantidad = Number(selectTamano.value);
     const formato = selectFormato.value;
     
-    console.log("¡Click! El botón funciona 🎉");
-    console.log("Cantidad de colores", cantidad);
-    console.log("Formato de color", formato);
+   // console.log("¡Click! El botón funciona 🎉");
+   // console.log("Cantidad de colores", cantidad);
+   // console.log("Formato de color", formato);
+    generarColor();
+}
+
+function generarColor() {
+    const h = Math.floor(Math.random() * 360);  
+    const s = 70
+    const l = 60
+
+    const colorHSL = `hsl(${h}, ${s}%, ${l}%)`;
+    console.log(colorHSL);
 }
