@@ -25,16 +25,34 @@ function alHacerClick() {
    // console.log("¡Click! El botón funciona 🎉");
    // console.log("Cantidad de colores", cantidad);
    // console.log("Formato de color", formato);
-    generarColor();
+    generarColor(formato);
 }
 
-function generarColor() {
+function generarColor(formato) {
     const h = Math.floor(Math.random() * 360);  
     const s = 70
     const l = 60
 
-    const colorHSL = `hsl(${h}, ${s}%, ${l}%)`;
-    console.log(colorHSL);
+    const [r , g, b] = hslARgb(h, s, l);
+
+    let color;
+
+if (color === "HEX") {
+    color = rgbAHex(r, g, b);
+
+} else if (formato === "RGBA") {
+    color = rgbARgba(r, g, b);
+
+} else if ( formato === "HSL") {
+    color = `hsl(${h}, ${s}%, ${l}%)`;
+   
+    console.log("Color final:", color);
+}
+ 
+    console.log("HSL", `hsl(${h}, ${s}%, ${l}%)`);
+    console.log("Rojo:", r);
+    console.log("Verde:", g);
+    console.log("Azul:", b);
 }
 
 function hslARgb(h, s, l) {
@@ -57,12 +75,28 @@ r = Math.round((r + m) * 255);
 g = Math.round((g + m) * 255);
 b = Math.round((b + m) * 255);
 
-return `rgb(${r}, ${g}, ${b})`;
+return [r, g, b];
 
 }
-
 
 console.log(hslARgb(0, 100, 50));    
 console.log(hslARgb(120, 100, 50));
 console.log(hslARgb(240, 100, 50));  
 console.log(hslARgb(180, 100, 50));
+
+
+function rgbAHex(r, g, b) {
+    r = r.toString(16).padStart(2, '0');
+    g = g.toString(16).padStart(2, '0');
+    b = b.toString(16).padStart(2, '0');
+    return `#${r}${g}${b}`;
+}
+
+function rgbARgba(r, g, b) {
+    return `rgba(${r}, ${g}, ${b}, 1)`;
+}
+
+// console.log(rgbAHex(255, 0, 0));     
+// console.log(rgbAHex(59, 130, 246)); 
+// console.log(rgbARgba(59, 130, 246)); 
+
