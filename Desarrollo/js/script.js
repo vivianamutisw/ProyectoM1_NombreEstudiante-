@@ -64,6 +64,19 @@ contenedorPaleta.innerHTML = "";
     }
 
     console.log("Mi arreglo de colores:", colores);
+
+    for (const color of colores) {
+       
+        const bloqueColor = document.createElement("div");
+        
+        bloqueColor.className = "color-card";
+        
+        bloqueColor.style.backgroundColor = color;
+       
+        contenedorPaleta.appendChild(bloqueColor);
+        
+        console.log("Bloque agregado:", bloqueColor);
+}
 }
  
 
