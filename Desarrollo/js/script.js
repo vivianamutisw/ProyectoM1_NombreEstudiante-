@@ -7,13 +7,11 @@ const selectFormato = document.querySelector('#color-format');
 const contenedorPaleta = document.querySelector('#paleta');
 const toast = document.querySelector('#toast');
 
-
-
-console.log(btnGenerar);
-console.log(selectTamano);
-console.log(selectFormato);
-console.log(contenedorPaleta);
-console.log(toast);
+//console.log(btnGenerar);
+//console.log(selectTamano);
+//console.log(selectFormato);
+//console.log(contenedorPaleta);
+//console.log(toast);
 
 
 // Agregar un evento de clic al botón "Generar paleta"
@@ -77,6 +75,16 @@ contenedorPaleta.innerHTML = "";
         bloqueColor.style.backgroundColor = color;
 
         bloqueColor.appendChild(codigoColor);   
+       
+        bloqueColor.addEventListener("click", () => {
+        navigator.clipboard.writeText(color);
+        
+        toast.textContent = "¡Color copiado!";
+
+        setTimeout(() => {
+            toast.textContent = "";
+        }, 2000);
+        });
 
         contenedorPaleta.appendChild(bloqueColor);
         //console.log("Bloque agregado:", bloqueColor);
@@ -131,4 +139,6 @@ function rgbARgba(r, g, b) {
 // console.log(rgbAHex(255, 0, 0));     
 // console.log(rgbAHex(59, 130, 246)); 
 // console.log(rgbARgba(59, 130, 246)); 
+
+
 
