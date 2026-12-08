@@ -68,14 +68,21 @@ contenedorPaleta.innerHTML = "";
     for (const color of colores) {
        
         const bloqueColor = document.createElement("div");
-        
         bloqueColor.className = "color-card";
-        
+
+        const codigoColor = document.createElement("p");
+        codigoColor.textContent = color;
+
+
         bloqueColor.style.backgroundColor = color;
-       
+
+        bloqueColor.appendChild(codigoColor);   
+
         contenedorPaleta.appendChild(bloqueColor);
-        
-        console.log("Bloque agregado:", bloqueColor);
+        //console.log("Bloque agregado:", bloqueColor);
+
+
+
 }
 }
  
