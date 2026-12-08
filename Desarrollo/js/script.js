@@ -5,7 +5,11 @@ const btnGenerar = document.querySelector('#generate-btn');
 const selectTamano = document.querySelector('#palette-size');
 const selectFormato = document.querySelector('#color-format');
 const contenedorPaleta = document.querySelector('#paleta');
+
 const toast = document.querySelector('#toast');
+
+const coloresBloqueados = [];
+const coloresHSL = [];
 
 //console.log(btnGenerar);
 //console.log(selectTamano);
@@ -29,17 +33,31 @@ function alHacerClick() {
 
 function generarColor(formato, cantidad) {
 
-const colores = []; 
+    const colores = []; 
+    
 
-contenedorPaleta.innerHTML = "";
+    contenedorPaleta.innerHTML = "";
 
     for (let i = 0; i < cantidad; i++) {
     console.log("Generador de color numero:", i + 1);    
     
     
-    const h = Math.floor(Math.random() * 360);
-        const s = 70;
-        const l = 60;
+    let h, s, l;
+
+    if (coloresBloqueados[i] && coloresHSL[i]) {
+
+         h = coloresHSL[i].h;
+         s = coloresHSL[i].s;
+         l = coloresHSL[i].l;
+
+    } else {
+
+    h = Math.floor(Math.random() * 360);
+    s = 70;
+    l = 60;
+
+    coloresHSL[i] = { h, s, l };
+}
 
         const [r, g, b] = hslARgb(h, s, l);
 
@@ -63,10 +81,29 @@ contenedorPaleta.innerHTML = "";
 
     console.log("Mi arreglo de colores:", colores);
 
-    for (const color of colores) {
+    for (let i = 0; i < colores.length; i++) {
+
+        const color = colores[i];
        
         const bloqueColor = document.createElement("div");
         bloqueColor.className = "color-card";
+
+        const botonBloqueo = document.createElement("button");
+
+        botonBloqueo.textContent = coloresBloqueados[i]
+            ? "🔒"
+            : "🔓";
+
+        botonBloqueo.className = "lock-btn";
+
+        botonBloqueo.addEventListener("click", (evento) => {
+    evento.stopPropagation();
+
+    coloresBloqueados[i] = !coloresBloqueados[i];
+
+    botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
+});
+
 
         const codigoColor = document.createElement("p");
         codigoColor.textContent = color;
@@ -74,7 +111,8 @@ contenedorPaleta.innerHTML = "";
 
         bloqueColor.style.backgroundColor = color;
 
-        bloqueColor.appendChild(codigoColor);   
+        bloqueColor.appendChild(codigoColor);  
+        bloqueColor.appendChild(botonBloqueo); 
        
         bloqueColor.addEventListener("click", () => {
         navigator.clipboard.writeText(color);
