@@ -1,6 +1,5 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
-  margin: 0;
   padding: 40px 20px;
   background-color: #F5F3EF;
   color: #33343B;
@@ -8,7 +7,7 @@ body {
   margin: 0 auto;
 } 
 
-mail {
+main {
   max-width: 1100px;
   margin: 0 auto;
 }
@@ -46,11 +45,11 @@ p {
   filter: brightness(1.1);
 }
 
-#generated-btn:active {
+#generate-btn:active {
   transform: translateY(1px);
 }
 
-#generated-btn:focus-visible {
+#generate-btn:focus-visible {
   outline: 3px solid #185dcb;
   box-shadow: 0 0 0 3px rgba(24, 93, 203, 0.5);
   outline-offset: 3px;
@@ -98,10 +97,15 @@ p {
     width: 150px;
     height: 180px;
     border-radius: 12px;
-    Display: flex;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: flex-end;
     padding: 12px;
     box-sizing: border-box;
+    animation: aparecer 0.4s ease both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
 }
 
 .color-card p {
@@ -129,4 +133,32 @@ p {
 
 .lock-btn:hover {
     transform: scale(1.1);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 
+
+.color-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .color-card {
+        animation: none;
+        transition: none;
+    }
+
+    .color-card:hover {
+        transform: none;
+    }
 }
