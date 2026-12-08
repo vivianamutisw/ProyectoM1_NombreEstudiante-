@@ -162,3 +162,54 @@ p {
         transform: none;
     }
 }
+
+
+
+/* ========================================
+   12. DISEÑO RESPONSIVE - CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .controls {
+        flex-direction: column;
+        max-width: 100%;
+        gap: 12px;
+    }
+
+    #paleta {
+        justify-content: center;
+    }
+
+    .color-card {
+        width: 135px;
+        height: 165px;
+    }
+}
+
+
+/* ========================================
+   13. DISEÑO RESPONSIVE - TABLETAS
+======================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+    body {
+        padding: 32px 24px;
+    }
+
+    .controls {
+        max-width: 600px;
+    }
+
+    #paleta {
+        justify-content: center;
+        gap: 16px;
+    }
+}
