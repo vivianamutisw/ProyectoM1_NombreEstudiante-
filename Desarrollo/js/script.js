@@ -18,6 +18,7 @@ console.log(toast);
 
 // Agregar un evento de clic al botón "Generar paleta"
 btnGenerar.addEventListener("click", alHacerClick);
+
 function alHacerClick() {
     const cantidad = Number(selectTamano.value);
     const formato = selectFormato.value;
@@ -25,35 +26,46 @@ function alHacerClick() {
    // console.log("¡Click! El botón funciona 🎉");
    // console.log("Cantidad de colores", cantidad);
    // console.log("Formato de color", formato);
-    generarColor(formato);
+    generarColor(formato, cantidad );
 }
 
-function generarColor(formato) {
-    const h = Math.floor(Math.random() * 360);  
-    const s = 70
-    const l = 60
+function generarColor(formato, cantidad) {
 
-    const [r , g, b] = hslARgb(h, s, l);
+const colores = []; 
 
-    let color;
+contenedorPaleta.innerHTML = "";
 
-if (color === "HEX") {
-    color = rgbAHex(r, g, b);
+    for (let i = 0; i < cantidad; i++) {
+    console.log("Generador de color numero:", i + 1);    
+    
+    
+    const h = Math.floor(Math.random() * 360);
+        const s = 70;
+        const l = 60;
 
-} else if (formato === "RGBA") {
-    color = rgbARgba(r, g, b);
+        const [r, g, b] = hslARgb(h, s, l);
 
-} else if ( formato === "HSL") {
-    color = `hsl(${h}, ${s}%, ${l}%)`;
-   
-    console.log("Color final:", color);
+        let color;
+
+        if (formato === "HEX") {
+            color = rgbAHex(r, g, b);
+
+        } else if (formato === "RGBA") {
+            color = rgbARgba(r, g, b);
+
+        } else if (formato === "HSL") {
+            color = `hsl(${h}, ${s}%, ${l}%)`;
+        }
+
+        console.log("Color final:", color);
+
+        colores.push(color);
+        
+    }
+
+    console.log("Mi arreglo de colores:", colores);
 }
  
-    console.log("HSL", `hsl(${h}, ${s}%, ${l}%)`);
-    console.log("Rojo:", r);
-    console.log("Verde:", g);
-    console.log("Azul:", b);
-}
 
 function hslARgb(h, s, l) {
     s = s/ 100;
