@@ -5,11 +5,13 @@ const btnGenerar = document.querySelector('#generate-btn');
 const selectTamano = document.querySelector('#palette-size');
 const selectFormato = document.querySelector('#color-format');
 const contenedorPaleta = document.querySelector('#paleta');
-
 const toast = document.querySelector('#toast');
+const btnGuardar = document.querySelector('#save-palette-btn');
+const btnRecuperar = document.querySelector('#load-palette-btn');
 
 const coloresBloqueados = [];
 const coloresHSL = [];
+let paletaActual = [];
 
 //console.log(btnGenerar);
 //console.log(selectTamano);
@@ -20,6 +22,8 @@ const coloresHSL = [];
 
 // Agregar un evento de clic al botón "Generar paleta"
 btnGenerar.addEventListener("click", alHacerClick);
+btnGuardar.addEventListener("click", guardarPaleta);
+btnRecuperar.addEventListener("click", recuperarPaleta);
 
 function alHacerClick() {
     const cantidad = Number(selectTamano.value);
@@ -32,7 +36,6 @@ function alHacerClick() {
 }
 
 function generarColor(formato, cantidad) {
-
     const colores = []; 
     
 
@@ -80,56 +83,51 @@ function generarColor(formato, cantidad) {
     }
 
     console.log("Mi arreglo de colores:", colores);
+    
+    
+paletaActual = [...colores];
 
     for (let i = 0; i < colores.length; i++) {
+    crearTarjetaColor(colores[i], i);
 
-        const color = colores[i];
-       
-        const bloqueColor = document.createElement("div");
-        bloqueColor.className = "color-card";
+};  
+}
 
-        const botonBloqueo = document.createElement("button");
 
-        botonBloqueo.textContent = coloresBloqueados[i]
-            ? "🔒"
-            : "🔓";
+function crearTarjetaColor(color, i) {
+    const bloqueColor = document.createElement("div");
+    bloqueColor.className = "color-card";
+    bloqueColor.style.backgroundColor = color;
 
-        botonBloqueo.className = "lock-btn";
-
-        botonBloqueo.addEventListener("click", (evento) => {
-    evento.stopPropagation();
-
-    coloresBloqueados[i] = !coloresBloqueados[i];
-
+    const botonBloqueo = document.createElement("button");
+    botonBloqueo.className = "lock-btn";
     botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
-});
 
+    botonBloqueo.addEventListener("click", (evento) => {
+        evento.stopPropagation();
 
-        const codigoColor = document.createElement("p");
-        codigoColor.textContent = color;
+        coloresBloqueados[i] = !coloresBloqueados[i];
 
+        botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
+    });
 
-        bloqueColor.style.backgroundColor = color;
+    const codigoColor = document.createElement("p");
+    codigoColor.textContent = color;
 
-        bloqueColor.appendChild(codigoColor);  
-        bloqueColor.appendChild(botonBloqueo); 
-       
-        bloqueColor.addEventListener("click", () => {
+    bloqueColor.appendChild(botonBloqueo);
+    bloqueColor.appendChild(codigoColor);
+
+    bloqueColor.addEventListener("click", () => {
         navigator.clipboard.writeText(color);
-        
+
         toast.textContent = "¡Color copiado!";
 
         setTimeout(() => {
             toast.textContent = "";
         }, 2000);
-        });
+    });
 
-        contenedorPaleta.appendChild(bloqueColor);
-        //console.log("Bloque agregado:", bloqueColor);
-
-
-
-}
+    contenedorPaleta.appendChild(bloqueColor);
 }
  
 
@@ -179,4 +177,30 @@ function rgbARgba(r, g, b) {
 // console.log(rgbARgba(59, 130, 246)); 
 
 
+function guardarPaleta() {
+    localStorage.setItem("paletaGuardada", JSON.stringify(paletaActual));
+    localStorage.setItem("coloresHSLGuardados", JSON.stringify(coloresHSL));
 
+    toast.textContent = "¡Paleta guardada correctamente!";
+
+    setTimeout(() => {
+        toast.textContent = "";
+    }, 2000);
+}
+
+function recuperarPaleta() {
+    const paletaGuardada = localStorage.getItem("paletaGuardada");
+    const coloresHSLGuardados = localStorage.getItem("coloresHSLGuardados");
+
+    if (paletaGuardada) {
+        paletaActual = JSON.parse(paletaGuardada);
+        coloresHSL.length = 0;
+        coloresHSL.push(...JSON.parse(coloresHSLGuardados));
+
+        contenedorPaleta.innerHTML = "";
+
+       for (let i = 0; i < paletaActual.length; i++) {
+    crearTarjetaColor(paletaActual[i], i);
+}
+    }
+}
