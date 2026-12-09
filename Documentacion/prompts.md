@@ -92,3 +92,23 @@ Propósito: facilitar la copia de los códigos y ofrecer una respuesta visual al
 Prompt:
 
 "Ayúdame a implementar las funciones para guardar y recuperar paletas utilizando localStorage, de manera que el usuario pueda conservar sus combinaciones de colores en el navegador."
+
+KIMI:
+
+## 🤖 Prompts utilizados durante el desarrollo
+
+### Prompt 1: Conversión de color HSL a RGB
+- **Contexto:** Necesitaba convertir un color HSL a formato RGB para luego generar HEX y RGBA. No recordaba la fórmula matemática exacta.
+- **Prompt usado:**
+  &gt; "Estoy aprendiendo JavaScript vanilla y estoy construyendo un generador de paletas de colores. Necesito la fórmula matemática estándar para convertir un color HSL a RGB, explicada paso a paso. Dame solo la fórmula y una breve explicación de cada variable (c, x, m), sin escribir el código completo — quiero implementarlo yo."
+- **¿Por qué está bien diseñado?** Incluye contexto (qué proyecto), el lenguaje, una restricción clara ("sin el código completo") y el formato de salida deseado.
+- **Resultado:** Me devolvió la fórmula con explicaciones. La implementé yo y la verifiqué con casos conocidos (rojo, verde, azul puros).
+
+### Prompt 2: [tu siguiente ejemplo...]
+
+### Prompt 3: [tu siguiente ejemplo...]
+
+### 💡 Lecciones aprendidas sobre prompting
+- Mientras más contexto específico doy (lenguaje, nivel, objetivo), mejores respuestas obtengo.
+- Pedir "explica la lógica" en vez de "dame el código" me ayuda a aprender y a cumplir el reto de implementarlo por mi cuenta.
+- Siempre verifico lo que me devuelve la IA con pruebas (console.log con valores conocidos), porque puede cometer errores.
