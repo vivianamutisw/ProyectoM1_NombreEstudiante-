@@ -36,31 +36,29 @@ function alHacerClick() {
 }
 
 function generarColor(formato, cantidad) {
-    const colores = []; 
-    
+    const colores = [];
 
     contenedorPaleta.innerHTML = "";
 
     for (let i = 0; i < cantidad; i++) {
-    console.log("Generador de color numero:", i + 1);    
-    
-    
-    let h, s, l;
+        console.log("Generador de color numero:", i + 1);
 
-    if (coloresBloqueados[i] && coloresHSL[i]) {
+        let h, s, l;
 
-         h = coloresHSL[i].h;
-         s = coloresHSL[i].s;
-         l = coloresHSL[i].l;
+        if (coloresBloqueados[i] && coloresHSL[i]) {
 
-    } else {
+            h = coloresHSL[i].h;
+            s = coloresHSL[i].s;
+            l = coloresHSL[i].l;
 
-    h = Math.floor(Math.random() * 360);
-    s = 70;
-    l = 60;
+        } else {
 
-    coloresHSL[i] = { h, s, l };
-}
+            h = Math.floor(Math.random() * 360);
+            s = Math.floor(Math.random() * 101);
+            l = Math.floor(Math.random() * 101);
+
+            coloresHSL[i] = { h, s, l };
+        }
 
         const [r, g, b] = hslARgb(h, s, l);
 
@@ -76,32 +74,44 @@ function generarColor(formato, cantidad) {
             color = `hsl(${h}, ${s}%, ${l}%)`;
         }
 
-        console.log("Color final:", color);
-
         colores.push(color);
-        
     }
 
     console.log("Mi arreglo de colores:", colores);
-    
-    
-paletaActual = [...colores];
+
+    paletaActual = [...colores];
 
     for (let i = 0; i < colores.length; i++) {
-    crearTarjetaColor(colores[i], i);
-
-};  
+        crearTarjetaColor(colores[i], i);
+    }
 }
-
 
 function crearTarjetaColor(color, i) {
     const bloqueColor = document.createElement("div");
     bloqueColor.className = "color-card";
     bloqueColor.style.backgroundColor = color;
 
+    // Contenedor de los cuatro botones
+    const acciones = document.createElement("div");
+    acciones.className = "card-actions";
+
+    // 1. Botón para mover
+    const botonMover = document.createElement("button");
+    botonMover.className = "move-btn";
+    botonMover.textContent = "⠿";
+    botonMover.title = "Arrastrar para mover";
+    botonMover.draggable = true;
+
+    botonMover.addEventListener("dragstart", (evento) => {
+        evento.stopPropagation();
+        evento.dataTransfer.setData("text/plain", i);
+    });
+
+    // 2. Botón para bloquear
     const botonBloqueo = document.createElement("button");
     botonBloqueo.className = "lock-btn";
     botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
+    botonBloqueo.title = "Bloquear color";
 
     botonBloqueo.addEventListener("click", (evento) => {
         evento.stopPropagation();
@@ -111,12 +121,87 @@ function crearTarjetaColor(color, i) {
         botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
     });
 
+    // 3. Botón para editar
+    const botonEditar = document.createElement("button");
+    botonEditar.className = "edit-btn";
+    botonEditar.textContent = "✎";
+    botonEditar.title = "Editar color";
+
+    botonEditar.addEventListener("click", (evento) => {
+        evento.stopPropagation();
+
+        const nuevoColor = prompt("Escribe el nuevo color:", color);
+
+        if (nuevoColor && CSS.supports("color", nuevoColor)) {
+            bloqueColor.style.backgroundColor = nuevoColor;
+            codigoColor.textContent = nuevoColor;
+            paletaActual[i] = nuevoColor;
+
+            coloresHSL[i] = null;
+            coloresBloqueados[i] = false;
+            botonBloqueo.textContent = "🔓";
+
+            toast.textContent = "¡Color actualizado!";
+        }
+    });
+
+    // 4. Botón para eliminar
+    const botonEliminar = document.createElement("button");
+    botonEliminar.className = "delete-btn";
+    botonEliminar.textContent = "♜";
+    botonEliminar.title = "Eliminar color";
+
+    botonEliminar.addEventListener("click", (evento) => {
+        evento.stopPropagation();
+
+        paletaActual.splice(i, 1);
+        coloresHSL.splice(i, 1);
+        coloresBloqueados.splice(i, 1);
+
+        renderizarPaleta();
+    });
+
+    // Agregamos los botones al contenedor
+    acciones.appendChild(botonMover);
+    acciones.appendChild(botonBloqueo);
+    acciones.appendChild(botonEditar);
+    acciones.appendChild(botonEliminar);
+
+    // Código del color
     const codigoColor = document.createElement("p");
     codigoColor.textContent = color;
 
-    bloqueColor.appendChild(botonBloqueo);
+    // Organizamos los elementos de la tarjeta
+    bloqueColor.appendChild(acciones);
     bloqueColor.appendChild(codigoColor);
 
+    // Permitir mover las tarjetas
+    bloqueColor.addEventListener("dragover", (evento) => {
+        evento.preventDefault();
+    });
+
+    bloqueColor.addEventListener("drop", (evento) => {
+        evento.preventDefault();
+
+        const origen = Number(evento.dataTransfer.getData("text/plain"));
+
+        if (origen === i || origen < 0 || origen >= paletaActual.length) {
+            return;
+        }
+
+        const colorMovido = paletaActual.splice(origen, 1)[0];
+        paletaActual.splice(i, 0, colorMovido);
+
+        const hslMovido = coloresHSL.splice(origen, 1)[0];
+        coloresHSL.splice(i, 0, hslMovido);
+
+        const bloqueoMovido = coloresBloqueados.splice(origen, 1)[0];
+        coloresBloqueados.splice(i, 0, bloqueoMovido);
+
+        renderizarPaleta();
+    });
+
+    // Copiar el color al hacer clic en la tarjeta
     bloqueColor.addEventListener("click", () => {
         navigator.clipboard.writeText(color);
 
@@ -129,7 +214,16 @@ function crearTarjetaColor(color, i) {
 
     contenedorPaleta.appendChild(bloqueColor);
 }
- 
+
+
+// Volver a dibujar todas las tarjetas
+function renderizarPaleta() {
+    contenedorPaleta.innerHTML = "";
+
+    for (let i = 0; i < paletaActual.length; i++) {
+        crearTarjetaColor(paletaActual[i], i);
+    }
+}
 
 function hslARgb(h, s, l) {
     s = s/ 100;
