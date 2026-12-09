@@ -126,8 +126,10 @@ p {
 
 #paleta {
     display: flex;
-    gap: 12px;
+    gap: 24px;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
 }
 
 
@@ -238,9 +240,10 @@ p {
         justify-content: center;
     }
 
-    .color-card {
-        width: 135px;
-        height: 165px;
+   .color-card {
+    width: 190px;
+    height: 300px;
+
     }
 }
 
