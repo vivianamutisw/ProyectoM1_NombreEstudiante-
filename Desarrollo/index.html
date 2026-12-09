@@ -1,69 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colorfly Studio</title>
-    <link rel="stylesheet" href="./css/style.css">    
 
+    <title>Colorfly Studio</title>
+
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
-    <header>
-    <h1>Bienvenido a Colorfly Studio</h1>
-        <p>Bienvenido a Colorfly Studio, 
-        tu espacio creativo  para explorar y experimentar con colores. 
-        Aquí encontrarás herramientas y recursos para inspirarte y dar vida a tus ideas.
-        ¡Disfruta de tu experiencia!</p>
     
+    <header>
+        <h1>Bienvenido a Colorfly Studio</h1>
+
+        <p>
+            Tu espacio creativo para explorar y experimentar con colores.
+            Aquí encontrarás herramientas y recursos para inspirarte
+            y dar vida a tus ideas. ¡Disfruta de tu experiencia!
+        </p>
     </header>
 
+
     <main>
+
         
-        <section class="controls">
+        <section class="controls" aria-label="Controles de generación">
+
             <div class="control-group">
-            <label for="palette-size">Cantidad de colores</label>
-        
-            <select id="palette-size">
-            <option value="6">6 colores</option>
-            <option value="8">8 colores</option>
-            <option value="9">9 colores</option>
-        </select>
-    </div>
+                <label for="palette-size">Cantidad de colores</label>
 
-        <div class="control-group">
-            <label for="color-format">Formato de color</label>
-        
-            <select id="color-format">
-                <option value="HEX">HEX</option>
-                <option value="RGBA">RGBA</option>
-                <option value="HSL">HSL</option>
-             </select>
-        </div>
-          
+                <select id="palette-size">
+                    <option value="6">6 colores</option>
+                    <option value="8">8 colores</option>
+                    <option value="9">9 colores</option>
+                </select>
+            </div>
+
+
+            <div class="control-group">
+                <label for="color-format">Formato de color</label>
+
+                <select id="color-format">
+                    <option value="HEX">HEX</option>
+                    <option value="RGBA">RGBA</option>
+                    <option value="HSL">HSL</option>
+                </select>
+            </div>
+
+
+            <button id="generate-btn" type="button">
+                Generar paleta
+            </button>
+
+        </section>
+
 
         
-          <button id="generate-btn">Generar paleta</button>
-
-         </section>
-   
-        
-
-       <section>
+        <section aria-label="Paleta de colores">
             <div id="paleta"></div>
         </section>
 
- <div class="palette-actions">
-    <button id="save-palette-btn">Guardar paleta</button>
-    <button id="load-palette-btn">Recuperar paleta</button>
-</div>
-    
-    </main>
-    
-    <div id="toast" role="status"></div>
 
-       
+        
+        <section class="palette-actions" aria-label="Acciones de paleta">
+
+            <button id="save-palette-btn" type="button">
+                Guardar paleta
+            </button>
+
+            <button id="load-palette-btn" type="button">
+                Recuperar paleta
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+
+    
     <script src="./js/script.js"></script>
+
 </body>
 </html>

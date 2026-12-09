@@ -1,50 +1,53 @@
-console.log('bienvenido a clorfly')
+console.log("Bienvenido a Colorfly Studio");
+
+const btnGenerar = document.querySelector("#generate-btn");
+const selectTamano = document.querySelector("#palette-size");
+const selectFormato = document.querySelector("#color-format");
+const contenedorPaleta = document.querySelector("#paleta");
+const toast = document.querySelector("#toast");
+const btnGuardar = document.querySelector("#save-palette-btn");
+const btnRecuperar = document.querySelector("#load-palette-btn");
 
 
-const btnGenerar = document.querySelector('#generate-btn');
-const selectTamano = document.querySelector('#palette-size');
-const selectFormato = document.querySelector('#color-format');
-const contenedorPaleta = document.querySelector('#paleta');
-const toast = document.querySelector('#toast');
-const btnGuardar = document.querySelector('#save-palette-btn');
-const btnRecuperar = document.querySelector('#load-palette-btn');
 
+// Estados de los colores
 const coloresBloqueados = [];
 const coloresHSL = [];
+
+// Arreglo de la paleta actual
 let paletaActual = [];
 
-//console.log(btnGenerar);
-//console.log(selectTamano);
-//console.log(selectFormato);
-//console.log(contenedorPaleta);
-//console.log(toast);
 
+/* eventos de colores */
 
-// Agregar un evento de clic al botón "Generar paleta"
 btnGenerar.addEventListener("click", alHacerClick);
 btnGuardar.addEventListener("click", guardarPaleta);
 btnRecuperar.addEventListener("click", recuperarPaleta);
 
+
+/* generar paletas */
+
 function alHacerClick() {
     const cantidad = Number(selectTamano.value);
     const formato = selectFormato.value;
-    
-   // console.log("¡Click! El botón funciona 🎉");
-   // console.log("Cantidad de colores", cantidad);
-   // console.log("Formato de color", formato);
-    generarColor(formato, cantidad );
+
+    generarColor(formato, cantidad);
 }
 
+
 function generarColor(formato, cantidad) {
+
     const colores = [];
 
     contenedorPaleta.innerHTML = "";
 
     for (let i = 0; i < cantidad; i++) {
-        console.log("Generador de color numero:", i + 1);
+
+        console.log("Generador de color número:", i + 1);
 
         let h, s, l;
 
+        // Comprobar si el color está bloqueado
         if (coloresBloqueados[i] && coloresHSL[i]) {
 
             h = coloresHSL[i].h;
@@ -53,6 +56,7 @@ function generarColor(formato, cantidad) {
 
         } else {
 
+            // Generar valores HSL aleatorios
             h = Math.floor(Math.random() * 360);
             s = Math.floor(Math.random() * 101);
             l = Math.floor(Math.random() * 101);
@@ -60,17 +64,22 @@ function generarColor(formato, cantidad) {
             coloresHSL[i] = { h, s, l };
         }
 
+        // Convertir HSL a RGB
         const [r, g, b] = hslARgb(h, s, l);
 
         let color;
 
+        // Convertir al formato seleccionado
         if (formato === "HEX") {
+
             color = rgbAHex(r, g, b);
 
         } else if (formato === "RGBA") {
+
             color = rgbARgba(r, g, b);
 
         } else if (formato === "HSL") {
+
             color = `hsl(${h}, ${s}%, ${l}%)`;
         }
 
@@ -81,15 +90,17 @@ function generarColor(formato, cantidad) {
 
     paletaActual = [...colores];
 
-    for (let i = 0; i < colores.length; i++) {
-        crearTarjetaColor(colores[i], i);
-    }
+    // Dibujar las tarjetas
+    renderizarPaleta();
 }
 
-// Crear iconos SVG para las tarjetas
+
+/* icono SVG */
+
 function obtenerIcono(tipo) {
 
     const iconos = {
+
         mover: `<svg viewBox="0 0 24 24">
             <circle cx="9" cy="5" r="1.5"/>
             <circle cx="15" cy="5" r="1.5"/>
@@ -124,12 +135,20 @@ function obtenerIcono(tipo) {
 
     return iconos[tipo];
 }
+
+
+/* Colores  */
+
 function esColorClaro(color) {
+
     const elemento = document.createElement("div");
+
     elemento.style.color = color;
+
     document.body.appendChild(elemento);
 
     const colorRGB = getComputedStyle(elemento).color;
+
     elemento.remove();
 
     const valores = colorRGB.match(/\d+/g).map(Number);
@@ -142,81 +161,132 @@ function esColorClaro(color) {
     return luminosidad > 150;
 }
 
+
+/* Tarjetas */
+
 function crearTarjetaColor(color, i) {
 
     const bloqueColor = document.createElement("div");
+
     bloqueColor.className = "color-card";
     bloqueColor.style.backgroundColor = color;
+
+    // Determinar el color de los iconos
     const colorIconos = esColorClaro(color) ? "#33343B" : "#FFFFFF";
 
-    // Contenedor de los cuatro botones
+    // Contenedor de acciones
     const acciones = document.createElement("div");
+
     acciones.className = "card-actions";
     acciones.style.color = colorIconos;
 
-    // 1. Botón para mover
+
+    /* Boton para mover */
+
     const botonMover = document.createElement("button");
+
     botonMover.className = "move-btn";
-    botonMover.textContent = "⠿";
+    botonMover.innerHTML = obtenerIcono("mover");
     botonMover.title = "Arrastrar para mover";
     botonMover.draggable = true;
+    botonMover.type = "button";
 
-   botonMover.addEventListener("dragstart", (evento) => {
-    evento.stopPropagation();
-    evento.dataTransfer.effectAllowed = "move";
-    evento.dataTransfer.setData("text/plain", String(i));
-});
-   
+    botonMover.addEventListener("dragstart", (evento) => {
 
-    // 2. Botón para bloquear
-    const botonBloqueo = document.createElement("button");
-    botonBloqueo.className = "lock-btn";
-    botonBloqueo.innerHTML = coloresBloqueados[i]
-    ? obtenerIcono("cerrado")
-    : obtenerIcono("abierto");
-    botonBloqueo.title = "Bloquear color";
-
-    botonBloqueo.addEventListener("click", (evento) => {
         evento.stopPropagation();
 
-        coloresBloqueados[i] = !coloresBloqueados[i];
+        evento.dataTransfer.effectAllowed = "move";
+        evento.dataTransfer.setData("text/plain", String(i));
+    });
+
+
+    /* boton dde bloquear */
+
+    const botonBloqueo = document.createElement("button");
+
+    botonBloqueo.className = "lock-btn";
+    botonBloqueo.type = "button";
 
     botonBloqueo.innerHTML = coloresBloqueados[i]
         ? obtenerIcono("cerrado")
         : obtenerIcono("abierto");
+
+    botonBloqueo.title = coloresBloqueados[i]
+        ? "Desbloquear color"
+        : "Bloquear color";
+
+    botonBloqueo.addEventListener("click", (evento) => {
+
+        evento.stopPropagation();
+
+        coloresBloqueados[i] = !coloresBloqueados[i];
+
+        botonBloqueo.innerHTML = coloresBloqueados[i]
+            ? obtenerIcono("cerrado")
+            : obtenerIcono("abierto");
+
+        botonBloqueo.title = coloresBloqueados[i]
+            ? "Desbloquear color"
+            : "Bloquear color";
     });
 
-    // 3. Botón para editar
+
+    /* boton editar */
+
     const botonEditar = document.createElement("button");
+
     botonEditar.className = "edit-btn";
-    botonEditar.textContent = "✎";
+    botonEditar.innerHTML = obtenerIcono("editar");
     botonEditar.title = "Editar color";
+    botonEditar.type = "button";
 
     botonEditar.addEventListener("click", (evento) => {
+
         evento.stopPropagation();
 
         const nuevoColor = prompt("Escribe el nuevo color:", color);
 
         if (nuevoColor && CSS.supports("color", nuevoColor)) {
+
             bloqueColor.style.backgroundColor = nuevoColor;
             codigoColor.textContent = nuevoColor;
+
             paletaActual[i] = nuevoColor;
 
+            // El color editado ya no conserva sus valores HSL anteriores
             coloresHSL[i] = null;
-            coloresBloqueados[i] = false;
-            botonBloqueo.textContent = "🔓";
 
-            toast.textContent = "¡Color actualizado!";
+            // El nuevo color comienza desbloqueado
+            coloresBloqueados[i] = false;
+
+            botonBloqueo.innerHTML = obtenerIcono("abierto");
+            botonBloqueo.title = "Bloquear color";
+
+            // Actualizar el contraste de los iconos
+            acciones.style.color = esColorClaro(nuevoColor)
+                ? "#33343B"
+                : "#FFFFFF";
+
+            mostrarNotificacion("¡Color actualizado!");
+
+        } else if (nuevoColor) {
+
+            mostrarNotificacion("El color introducido no es válido.");
         }
     });
 
-    // 4. Botón para eliminar
+
+    /* boton eliminar */
+
     const botonEliminar = document.createElement("button");
+
     botonEliminar.className = "delete-btn";
     botonEliminar.innerHTML = obtenerIcono("eliminar");
     botonEliminar.title = "Eliminar color";
+    botonEliminar.type = "button";
 
     botonEliminar.addEventListener("click", (evento) => {
+
         evento.stopPropagation();
 
         paletaActual.splice(i, 1);
@@ -226,140 +296,277 @@ function crearTarjetaColor(color, i) {
         renderizarPaleta();
     });
 
-    // Agregamos los botones al contenedor
+
+    /* agregar botones */
+
     acciones.appendChild(botonMover);
     acciones.appendChild(botonBloqueo);
     acciones.appendChild(botonEditar);
     acciones.appendChild(botonEliminar);
 
-    // Código del color
+
+    /*codigo de color */
+
     const codigoColor = document.createElement("p");
+
     codigoColor.textContent = color;
 
-    // Organizamos los elementos de la tarjeta
+
     bloqueColor.appendChild(acciones);
     bloqueColor.appendChild(codigoColor);
 
-    // Permitir mover las tarjetas
+
+    /* Mover tarjeta */
+
     bloqueColor.addEventListener("dragover", (evento) => {
+
         evento.preventDefault();
     });
 
     bloqueColor.addEventListener("drop", (evento) => {
+
         evento.preventDefault();
 
-        const origen = Number(evento.dataTransfer.getData("text/plain"));
+        const origen = Number(
+            evento.dataTransfer.getData("text/plain")
+        );
 
-        if (origen === i || origen < 0 || origen >= paletaActual.length) {
+        if (
+            origen === i ||
+            origen < 0 ||
+            origen >= paletaActual.length
+        ) {
             return;
         }
 
+        // Mover el color
         const colorMovido = paletaActual.splice(origen, 1)[0];
+
         paletaActual.splice(i, 0, colorMovido);
 
+        // Mover sus valores HSL
         const hslMovido = coloresHSL.splice(origen, 1)[0];
+
         coloresHSL.splice(i, 0, hslMovido);
 
+        // Mover su estado de bloqueo
         const bloqueoMovido = coloresBloqueados.splice(origen, 1)[0];
+
         coloresBloqueados.splice(i, 0, bloqueoMovido);
 
         renderizarPaleta();
     });
 
-    // Copiar el color al hacer clic en la tarjeta
+
+    /* copiar codigo  */
+
     bloqueColor.addEventListener("click", () => {
-        navigator.clipboard.writeText(color);
 
-        toast.textContent = "¡Color copiado!";
+        navigator.clipboard.writeText(color)
+            .then(() => {
 
-        setTimeout(() => {
-            toast.textContent = "";
-        }, 2000);
+                mostrarNotificacion("¡Color copiado!");
+
+            })
+            .catch(() => {
+
+                mostrarNotificacion("No se pudo copiar el color.");
+            });
     });
 
+
+    // Agregar la tarjeta al contenedor
     contenedorPaleta.appendChild(bloqueColor);
 }
 
 
-// Volver a dibujar todas las tarjetas
 function renderizarPaleta() {
+
     contenedorPaleta.innerHTML = "";
 
     for (let i = 0; i < paletaActual.length; i++) {
+
         crearTarjetaColor(paletaActual[i], i);
     }
 }
 
+
+/* convertir de hsl a rbg */
+
 function hslARgb(h, s, l) {
-    s = s/ 100;
-    l = l / 100;    
+
+    s = s / 100;
+    l = l / 100;
 
     const c = (1 - Math.abs(2 * l - 1)) * s;
-    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+
+    const x = c * (
+        1 - Math.abs(((h / 60) % 2) - 1)
+    );
+
     const m = l - c / 2;
 
     let r, g, b;
-    if (h <60) { r= c; g = x; b = 0; }
-    else if (h < 120) { r = x; g = c; b = 0; }
-    else if (h < 180) { r = 0; g = c; b = x; }
-    else if (h < 240) { r = 0; g = x; b = c; }
-    else if (h < 300) { r = x; g = 0; b = c; }
-    else { r = c; g = 0; b = x; }
 
-r = Math.round((r + m) * 255);
-g = Math.round((g + m) * 255);
-b = Math.round((b + m) * 255);
+    if (h < 60) {
+        r = c;
+        g = x;
+        b = 0;
 
-return [r, g, b];
+    } else if (h < 120) {
+        r = x;
+        g = c;
+        b = 0;
 
+    } else if (h < 180) {
+        r = 0;
+        g = c;
+        b = x;
+
+    } else if (h < 240) {
+        r = 0;
+        g = x;
+        b = c;
+
+    } else if (h < 300) {
+        r = x;
+        g = 0;
+        b = c;
+
+    } else {
+        r = c;
+        g = 0;
+        b = x;
+    }
+
+    r = Math.round((r + m) * 255);
+    g = Math.round((g + m) * 255);
+    b = Math.round((b + m) * 255);
+
+    return [r, g, b];
 }
 
-console.log(hslARgb(0, 100, 50));    
-console.log(hslARgb(120, 100, 50));
-console.log(hslARgb(240, 100, 50));  
-console.log(hslARgb(180, 100, 50));
 
+/* rgb a hex */
 
 function rgbAHex(r, g, b) {
-    r = r.toString(16).padStart(2, '0');
-    g = g.toString(16).padStart(2, '0');
-    b = b.toString(16).padStart(2, '0');
+
+    r = r.toString(16).padStart(2, "0");
+    g = g.toString(16).padStart(2, "0");
+    b = b.toString(16).padStart(2, "0");
+
     return `#${r}${g}${b}`;
 }
 
+
+/* rbg a rgba */
+
 function rgbARgba(r, g, b) {
+
     return `rgba(${r}, ${g}, ${b}, 1)`;
 }
 
-// console.log(rgbAHex(255, 0, 0));     
-// console.log(rgbAHex(59, 130, 246)); 
-// console.log(rgbARgba(59, 130, 246)); 
 
+/* notificaciones */
 
-function guardarPaleta() {
-    localStorage.setItem("paletaGuardada", JSON.stringify(paletaActual));
-    localStorage.setItem("coloresHSLGuardados", JSON.stringify(coloresHSL));
+function mostrarNotificacion(mensaje) {
 
-    toast.textContent = "¡Paleta guardada correctamente!";
+    toast.textContent = mensaje;
 
     setTimeout(() => {
+
         toast.textContent = "";
+
     }, 2000);
 }
 
-function recuperarPaleta() {
-    const paletaGuardada = localStorage.getItem("paletaGuardada");
-    const coloresHSLGuardados = localStorage.getItem("coloresHSLGuardados");
 
-    if (paletaGuardada) {
-        paletaActual = JSON.parse(paletaGuardada);
-        coloresHSL.length = 0;
-        coloresHSL.push(...JSON.parse(coloresHSLGuardados));
+/* guardar paleta */
 
-        contenedorPaleta.innerHTML = "";
+function guardarPaleta() {
 
-       for (let i = 0; i < paletaActual.length; i++) {
-    crearTarjetaColor(paletaActual[i], i);
+    localStorage.setItem(
+        "paletaGuardada",
+        JSON.stringify(paletaActual)
+    );
+
+    localStorage.setItem(
+        "coloresHSLGuardados",
+        JSON.stringify(coloresHSL)
+    );
+
+    localStorage.setItem(
+        "coloresBloqueadosGuardados",
+        JSON.stringify(coloresBloqueados)
+    );
+
+    mostrarNotificacion("¡Paleta guardada correctamente!");
 }
+
+
+/* recuperar paleta */
+
+function recuperarPaleta() {
+
+    const paletaGuardada = localStorage.getItem("paletaGuardada");
+
+    const coloresHSLGuardados = localStorage.getItem(
+        "coloresHSLGuardados"
+    );
+
+    const coloresBloqueadosGuardados = localStorage.getItem(
+        "coloresBloqueadosGuardados"
+    );
+
+    if (!paletaGuardada) {
+
+        mostrarNotificacion("No hay ninguna paleta guardada.");
+
+        return;
+    }
+
+    try {
+
+        const paletaRecuperada = JSON.parse(paletaGuardada);
+
+        if (!Array.isArray(paletaRecuperada)) {
+            throw new Error("La paleta guardada no es válida.");
+        }
+
+        paletaActual = paletaRecuperada;
+
+        // Recuperar valores HSL
+        const hslRecuperados = coloresHSLGuardados
+            ? JSON.parse(coloresHSLGuardados)
+            : [];
+
+        coloresHSL.length = 0;
+
+        for (let i = 0; i < paletaActual.length; i++) {
+
+            coloresHSL[i] = hslRecuperados[i] ?? null;
+        }
+
+        // Recuperar estados de bloqueo
+        const bloqueosRecuperados = coloresBloqueadosGuardados
+            ? JSON.parse(coloresBloqueadosGuardados)
+            : [];
+
+        coloresBloqueados.length = 0;
+
+        for (let i = 0; i < paletaActual.length; i++) {
+
+            coloresBloqueados[i] = bloqueosRecuperados[i] ?? false;
+        }
+
+        renderizarPaleta();
+
+        mostrarNotificacion("¡Paleta recuperada correctamente!");
+
+    } catch (error) {
+
+        console.error("Error al recuperar la paleta:", error);
+
+        mostrarNotificacion("No se pudo recuperar la paleta.");
     }
 }
