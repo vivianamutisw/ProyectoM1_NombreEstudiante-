@@ -292,13 +292,31 @@ p {
     padding: 0;
     border: none;
     background: transparent;
-    color: #FFFFFF;
+    color: inherit;
     font-size: 21px;
     line-height: 1;
     cursor: pointer;
+    
     transition: transform 0.2s ease;
 }
 
 .card-actions button:hover {
     transform: scale(1.15);
+}
+
+/* Iconos SVG de las tarjetas: todos los dispositivos */
+.card-actions svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Puntos del icono para mover */
+.card-actions .move-btn svg circle {
+    fill: currentColor;
+    stroke: none;
 }

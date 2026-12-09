@@ -86,14 +86,73 @@ function generarColor(formato, cantidad) {
     }
 }
 
+// Crear iconos SVG para las tarjetas
+function obtenerIcono(tipo) {
+
+    const iconos = {
+        mover: `<svg viewBox="0 0 24 24">
+            <circle cx="9" cy="5" r="1.5"/>
+            <circle cx="15" cy="5" r="1.5"/>
+            <circle cx="9" cy="12" r="1.5"/>
+            <circle cx="15" cy="12" r="1.5"/>
+            <circle cx="9" cy="19" r="1.5"/>
+            <circle cx="15" cy="19" r="1.5"/>
+        </svg>`,
+
+        abierto: `<svg viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0"/>
+        </svg>`,
+
+        cerrado: `<svg viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        </svg>`,
+
+        editar: `<svg viewBox="0 0 24 24">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+        </svg>`,
+
+        eliminar: `<svg viewBox="0 0 24 24">
+            <path d="M3 6h18"/>
+            <path d="M8 6V4h8v2"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v5M14 11v5"/>
+        </svg>`
+    };
+
+    return iconos[tipo];
+}
+function esColorClaro(color) {
+    const elemento = document.createElement("div");
+    elemento.style.color = color;
+    document.body.appendChild(elemento);
+
+    const colorRGB = getComputedStyle(elemento).color;
+    elemento.remove();
+
+    const valores = colorRGB.match(/\d+/g).map(Number);
+
+    const luminosidad =
+        (valores[0] * 299 +
+         valores[1] * 587 +
+         valores[2] * 114) / 1000;
+
+    return luminosidad > 150;
+}
+
 function crearTarjetaColor(color, i) {
+
     const bloqueColor = document.createElement("div");
     bloqueColor.className = "color-card";
     bloqueColor.style.backgroundColor = color;
+    const colorIconos = esColorClaro(color) ? "#33343B" : "#FFFFFF";
 
     // Contenedor de los cuatro botones
     const acciones = document.createElement("div");
     acciones.className = "card-actions";
+    acciones.style.color = colorIconos;
 
     // 1. Botón para mover
     const botonMover = document.createElement("button");
@@ -102,15 +161,19 @@ function crearTarjetaColor(color, i) {
     botonMover.title = "Arrastrar para mover";
     botonMover.draggable = true;
 
-    botonMover.addEventListener("dragstart", (evento) => {
-        evento.stopPropagation();
-        evento.dataTransfer.setData("text/plain", i);
-    });
+   botonMover.addEventListener("dragstart", (evento) => {
+    evento.stopPropagation();
+    evento.dataTransfer.effectAllowed = "move";
+    evento.dataTransfer.setData("text/plain", String(i));
+});
+   
 
     // 2. Botón para bloquear
     const botonBloqueo = document.createElement("button");
     botonBloqueo.className = "lock-btn";
-    botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
+    botonBloqueo.innerHTML = coloresBloqueados[i]
+    ? obtenerIcono("cerrado")
+    : obtenerIcono("abierto");
     botonBloqueo.title = "Bloquear color";
 
     botonBloqueo.addEventListener("click", (evento) => {
@@ -118,7 +181,9 @@ function crearTarjetaColor(color, i) {
 
         coloresBloqueados[i] = !coloresBloqueados[i];
 
-        botonBloqueo.textContent = coloresBloqueados[i] ? "🔒" : "🔓";
+    botonBloqueo.innerHTML = coloresBloqueados[i]
+        ? obtenerIcono("cerrado")
+        : obtenerIcono("abierto");
     });
 
     // 3. Botón para editar
@@ -148,7 +213,7 @@ function crearTarjetaColor(color, i) {
     // 4. Botón para eliminar
     const botonEliminar = document.createElement("button");
     botonEliminar.className = "delete-btn";
-    botonEliminar.textContent = "♜";
+    botonEliminar.innerHTML = obtenerIcono("eliminar");
     botonEliminar.title = "Eliminar color";
 
     botonEliminar.addEventListener("click", (evento) => {
