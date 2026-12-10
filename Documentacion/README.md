@@ -1,37 +1,101 @@
-Colorfly Studio
-
-Generador de paletas de Colores
-
-Descripción: Este es un generador de paletas de colores moderno muy interactivo, esta creado con el fin de facilitar el trabajo de proyectos de diseño, identidad visual y para el desarrollo de marcas.
-
-Esta herramienta permite generar paletas de colores de una manera intuitiva y dinámica de acuerdo a las necesidades del usuario.
-
-Objetivo: Es crear una aplicación Web que permite crear paletas de colores con elementos como javascript, html5, CSS, y manipulando el DOM, esto permitirá tener buenas practicas para el desarrollo web.
-
-Funcionalidades principales
-
-Generación aleatoria de paletas de 6, 8 y 9 colores.
-Visualización de colores en formatos HEX, RGBA y HSL.
-Bloqueo de colores para conservarlos al generar nuevas paletas.
-Edición individual de colores.
-Eliminación de colores.
-Reorganización de tarjetas mediante arrastrar y soltar.
-Copia de códigos de color al portapapeles.
-Guardado y recuperación de paletas mediante almacenamiento local (localStorage).
-Interfaz adaptable a diferentes tamaños de pantalla.
-
-Tecnologías utilizadas
-
-HTML5: estructura y organización del contenido.
-CSS3: diseño visual, estilos y adaptación a diferentes dispositivos.
-JavaScript: generación de colores, interactividad y manipulación del DOM.
-Git: control de versiones.
-GitHub: almacenamiento y publicación del proyecto.
+ 🎨 Colorfly Studio
+Explora el color. Crea combinaciones. Inspira ideas.
 
 
-Estructura del proyecto
+ Bienvenidos a Colorfly Studio
 
-Proyecto M1_VivianaMutis/
+[DEMO](https://drive.google.com/drive/u/1/folders/1Vgu5T-xi3oQcbqdw9i4Qb_ogsULsc3u8)
+
+El color es uno de los elementos fundamentales en cualquier proceso creativo. Elegir una combinación adecuada puede transformar una idea en una identidad visual.
+
+Colorfly Studio nace como una herramienta digital que busca hacer más sencillo y dinámico ese proceso.
+
+Es una aplicación web interactiva que permite explorar combinaciones cromáticas, generar paletas aleatorias y conservar aquellos colores que mejor representan una idea.
+
+Su propuesta combina funcionalidad y estética mediante una interfaz moderna, diseñada para ofrecer una experiencia visual agradable y sencilla.
+
+Una herramienta para experimentar con el color
+
+Colorfly Studio está pensado como un espacio de exploración creativa donde cada combinación puede convertirse en el punto de partida de un nuevo proyecto.
+
+La aplicación permite:
+
+- Crear composiciones cromáticas de diferentes tamaños.
+- Explorar los valores de cada color en distintos formatos.
+- Conservar tonalidades seleccionadas mientras se generan nuevas combinaciones.
+- Copiar códigos para utilizarlos en otros proyectos.
+- Guardar y recuperar propuestas cromáticas.
+
+El propósito es ofrecer una herramienta práctica para personas interesadas en diseño, branding, identidad visual y desarrollo web.
+
+El universo de posibilidades
+
+La aplicación reúne diferentes herramientas para trabajar con las combinaciones de colores.
+
+Generación creativa
+
+Permite crear paletas aleatorias de 6, 8 o 9 colores, ofreciendo distintas posibilidades para experimentar con nuevas combinaciones.
+
+Diferentes formas de visualizar el color
+
+Cada color puede representarse mediante tres formatos:
+
+- HEX: representación hexadecimal.
+- RGBA: valores de rojo, verde, azul y transparencia.
+- HSL: representación mediante tono, saturación y luminosidad.
+
+Libertad para personalizar
+
+El usuario puede bloquear colores individuales para conservarlos mientras explora nuevas combinaciones.
+
+Tus colores, siempre a mano
+
+Los códigos pueden copiarse directamente al portapapeles para facilitar su utilización en otros proyectos.
+
+Además, las paletas pueden guardarse y recuperarse mediante el almacenamiento local del navegador.
+
+Una experiencia visual dinámica
+
+La interfaz incorpora efectos de transición, animaciones y elementos interactivos que acompañan las acciones del usuario sin restarle protagonismo a los colores.
+
+La identidad visual
+
+Colorfly Studio adopta una estética denominada **Modern Organic Color Palettes**.
+
+Su diseño combina una plataforma de tonos oscuros con acentos verdes y tarjetas de colores que se convierten en el centro de atención.
+
+La propuesta visual busca transmitir:
+
+- Modernidad.
+- Creatividad.
+- Equilibrio visual.
+- Claridad en la navegación.
+- Simplicidad en la interacción.
+
+La interfaz fue construida para mantener una experiencia consistente tanto en computadoras como en tablets y teléfonos móviles.
+
+Detrás de la experiencia
+
+El proyecto fue desarrollado mediante tecnologías fundamentales del desarrollo web.
+
+Tecnología: Aplicación dentro del proyecto 
+HTML5: Estructura de la aplicación. 
+CSS3: Identidad visual y adaptación de la interfaz. 
+JavaScript: Lógica, generación e interactividad. 
+DOM: Actualización dinámica de las tarjetas. 
+localStorage:  Conservación de las paletas. 
+Git: Seguimiento de los cambios realizados. 
+GitHub: Administración del repositorio. 
+GitHub Pages : Publicación de la aplicación. 
+
+Se trabajó con JavaScript Vanilla, sin depender de frameworks de programación externos, aplicando los fundamentos estudiados durante el módulo.
+
+Organización del proyecto
+
+Para facilitar el desarrollo y el mantenimiento, el proyecto se dividió en dos áreas: el entorno de desarrollo y la documentación.
+
+
+ProyectoM1_VivianaMutis/
 │
 ├── Desarrollo/
 │   ├── index.html
@@ -41,45 +105,87 @@ Proyecto M1_VivianaMutis/
 │       └── script.js
 │
 └── Documentacion/
-    └── README.md
+    ├── README.md
+    └── prompts.md
+```
 
-Ejecución del proyecto
+Cada archivo cumple una responsabilidad específica:
 
-Descargar o clonar el repositorio.
-Abrir la carpeta Desarrollo.
-Abrir el archivo index.html en un navegador web.
-Utilizar los controles para generar y personalizar las paletas de colores.
+- index.html: estructura y contenido.
+- style.css: presentación, estilos y comportamiento visual.
+- script.js: funcionalidades y lógica de la aplicación.
+- README.md: presentación y documentación del proyecto.
+- prompts.md: registro de las consultas realizadas a herramientas de inteligencia artificial.
 
-Modo de uso: ### Modo de uso
+Comienza a explorar
 
-1. Abrir la aplicación: ingresa a Colorfly Studio desde el navegador web.
+Utilizar Colorfly Studio es sencillo:
 
-2. Seleccionar la cantidad de colores:  utiliza el menú desplegable para elegir entre 6, 8 o 9 colores.
+01. Elige el tamaño de tu paleta.
+Selecciona entre 6, 8 o 9 colores.
 
-3. Elegir el formato:** selecciona el formato en el que deseas visualizar los códigos de color: HEX, RGBA o HSL.
+02. Define el formato.
+Escoge HEX, RGBA o HSL para visualizar los códigos.
 
-4. Generar una paleta:** haz clic en el botón "Generar paleta" para crear una combinación aleatoria de colores.
+03. Genera una combinación.
+Presiona el botón de generación y descubre una nueva propuesta cromática.
 
-5. Personalizar los colores:
-   - Bloquear: conserva los colores que deseas mantener al generar una nueva paleta.
-   - Editar: modifica individualmente un color.
-   - Eliminar:  quita los colores que no necesitas.
-   - Mover: reorganiza las tarjetas de colores arrastrándolas a la posición deseada.
+04. Conserva tus favoritos.
+Utiliza el candado para mantener los colores que deseas conservar.
 
-6. Copiar un código: utiliza el botón de copia de cada tarjeta para copiar el código del color al portapapeles.
+05. Copia los códigos.
+Cada tarjeta dispone de una acción para copiar su código de color.
 
-7. Guardar una paleta: haz clic en "Guardar paleta" para almacenar la combinación actual en el navegador.
+06. Guarda tu creación.
+Almacena la paleta actual y recupérala cuando la necesites.
 
-8. Recuperar una paleta: utiliza el botón "Recuperar paleta" para volver a cargar la paleta guardada.
+Importante: las paletas se conservan en el almacenamiento local del navegador mediante `localStorage`. Por lo tanto, están asociadas al navegador y dispositivo donde fueron guardadas.
 
- Nota: Las paletas se almacenan en el almacenamiento local del navegador (`localStorage`), por lo que permanecen disponibles en el mismo navegador y dispositivo mientras no se borren sus datos.
+Una experiencia que también enseña
 
-Autora
+Colorfly Studio fue desarrollado como parte de un proceso de aprendizaje en programación web.
 
+Durante su construcción se trabajaron conceptos como:
+
+- Organización y separación de archivos.
+- Uso de variables, funciones y arreglos.
+- Generación de valores aleatorios.
+- Conversión entre formatos de color.
+- Manipulación dinámica del DOM.
+- Gestión de eventos.
+- Almacenamiento local.
+- Diseño adaptable.
+- Control de versiones con Git.
+
+LA INTELIGENCIA ARTIFICIAL
+
+La inteligencia artificial también formó parte del proceso como herramienta de consulta y acompañamiento. Se utilizaron ChatGPT y Kimi para comprender conceptos, analizar problemas y explorar soluciones.
+
+El desarrollo se abordó de manera progresiva, realizando pruebas y revisando los resultados antes de incorporar los cambios.
+
+Lo que viene después
+
+Colorfly Studio representa una primera versión de una herramienta que puede seguir evolucionando.
+
+Entre las posibilidades de crecimiento se encuentran:
+
+- Incorporar nuevas herramientas de armonía cromática.
+- Ampliar las opciones de exportación.
+- Desarrollar un historial de paletas.
+- Incorporar nuevas alternativas de personalización.
+- Continuar mejorando la accesibilidad y la experiencia de usuario.
+
+Cada mejora representa una oportunidad para seguir explorando tanto el diseño como la programación.
+
+
+
+Creado por
 Viviana Mutis
 
-Proyecto desarrollado como parte de la actividad del Módulo 1.
+Estudiante de Full Stack + IA – Henry.
 
-Estado del proyecto
+Proyecto Integrador del Módulo 1.
 
-Versión inicial desarrollada y preparada para su publicación en GitHub Pages.
+Repositorio: [GitHub – vivianamutisw](https://github.com/vivianamutisw)
+
+Desarrollado en diciembre de 2026.
