@@ -107,7 +107,7 @@ ProyectoM1_VivianaMutis/
 └── Documentacion/
     ├── README.md
     └── prompts.md
-```
+
 
 Cada archivo cumple una responsabilidad específica:
 
